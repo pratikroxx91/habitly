@@ -11,6 +11,7 @@
 
 body {
     background-color: var(--background);
+    font-family: "Inter", sans-serif;
 }
 
 .container {
@@ -22,20 +23,28 @@ h1,
 h2,
 h3 {
     color: var(--navy);
-    font-family: 'Arial', sans-serif;
 }
 
 button {
     color: white;
     background-color: var(--teal);
-    padding: var(--space-small);
+    padding-top: var(--space-small);
+    padding-bottom: var(--space-small);
+    padding-right: var(--space-medium);
+    padding-left: var(--space-medium);
     border: none;
+    border-radius: 12px;
+}
+
+button:hover {
+    background-color: #0dccb6;
+    cursor: pointer;
 }
 
 .stats {
     display: flex;
-    margin: var(--space-medium);
-    justify-content: space-around;
+    justify-content: center;
+    gap: var(--space-medium);
 }
 
 .stat-card {
@@ -47,22 +56,22 @@ button {
     border-radius: 12px;
     box-shadow: 2px 4px 12px rgba(0, 0, 0, 0.15);
     display: flex;
+    flex: 1;
     flex-direction: column;
     align-items: center;
-
 }
 
 .habits {
     display: grid;
+    justify-content: center;
     grid-template-columns: repeat(3, 1fr);
-    margin: var(--space-medium);
     gap: var(--space-medium);
 }
 
 .habit-card {
     background-color: white;
-    padding-top: var(--space-small);
-    padding-bottom: var(--space-small);
+    padding-top: var(--space-medium);
+    padding-bottom: var(--space-medium);
     padding-left: var(--space-large);
     padding-right: var(--space-large);
     border-radius: 12px;
@@ -71,4 +80,26 @@ button {
     flex-direction: column;
     align-items: center;
     min-width: 240px;
+}
+
+@media (max-width: 600px) {
+    .habits {
+        grid-template-columns: 1fr;
+    }
+
+    .stats {
+        flex-direction: column;
+    }
+}
+
+@media (min-width: 601px) and (max-width: 900px) {
+    .habits {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+.footer {
+    display: flex;
+    justify-content: center;
+    margin: var(--space-large);
 }
